@@ -16,6 +16,8 @@ import (
 	"gorm.io/gorm"
 )
 
+// OrganizationGetByID retrieves an organization by its internal ID.
+// It returns nil without an error status when no matching record is found.
 func (r *OrganizationRepo) OrganizationGetByID(ctx *ctx.Ctx, organizationID uint64) (organization *organizationEntity.Organization, err *resPkg.Status) {
 	errDB := r.DB.WithContext(ctx.Context).Where("id = ?", organizationID).First(&organization).Error
 	if errDB != nil {
@@ -27,6 +29,8 @@ func (r *OrganizationRepo) OrganizationGetByID(ctx *ctx.Ctx, organizationID uint
 	return
 }
 
+// OrganizationsGetData retrieves a paginated and optionally ordered list of organizations
+// matching the given query parameters.
 func (r *OrganizationRepo) OrganizationsGetData(param *paramOrganization.OrganizationsGet) (organizations organizationEntity.Organizations, err *resPkg.Status) {
 	query := r.OrganizationsBaseQuery(param)
 
@@ -54,6 +58,8 @@ func (r *OrganizationRepo) OrganizationsGetData(param *paramOrganization.Organiz
 	return
 }
 
+// OrganizationsGetTotal retrieves the total count of organizations matching
+// the given query parameters.
 func (r *OrganizationRepo) OrganizationsGetTotal(param *paramOrganization.OrganizationsGet) (total int64, err *resPkg.Status) {
 	query := r.OrganizationsBaseQuery(param).Select("COUNT(id) AS total")
 	errQuery := query.Take(&total).Error
@@ -63,6 +69,8 @@ func (r *OrganizationRepo) OrganizationsGetTotal(param *paramOrganization.Organi
 	return
 }
 
+// OrganizationsBaseQuery constructs the base GORM query for filtering
+// organizations by IDs and search keyword.
 func (r *OrganizationRepo) OrganizationsBaseQuery(param *paramOrganization.OrganizationsGet) (query *gorm.DB) {
 	query = r.DB.WithContext(param.Ctx.Context).
 		Table(organizationEntity.TABLE_NAME)

@@ -15,6 +15,9 @@ import (
 	"gorm.io/gorm"
 )
 
+// BranchGetByPublicID retrieves a branch along with its preloaded organization
+// by public ID. It returns nil without an error status when no matching record
+// is found.
 func (r *OrganizationRepo) BranchGetByPublicID(ctx *ctx.Ctx, branchPublicID *uuidPkg.UUIDV7) (branch *branchEntity.Branch, err *resPkg.Status) {
 	query := r.DB.WithContext(ctx.Context).
 		Table(branchEntity.TABLE_NAME).
