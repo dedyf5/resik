@@ -2,6 +2,8 @@
 // Author: Dedy Fajar Setyawan
 // See: https://github.com/dedyf5/resik
 
+// Package transaction provides the repository interface and driver factory for
+// transaction persistence and omzet aggregation queries.
 package transaction
 
 import (
@@ -16,6 +18,9 @@ import (
 )
 
 //go:generate mockgen -source transaction.go -package mock -destination ./mock/transaction.go
+
+// ITransaction defines the storage contract for transaction GRUD operations and
+// organization/branch omzet aggregations across database drivers.
 type ITransaction interface {
 	TransactionInsert(ctx *ctx.Ctx, transaction *trxEntity.Transaction) (ok bool, err *resPkg.Status)
 	TransactionUpdate(ctx *ctx.Ctx, transaction *trxEntity.Transaction) (ok bool, err *resPkg.Status)
@@ -30,6 +35,8 @@ type ITransaction interface {
 	BranchOmzetGetTotal(param *paramTrx.BranchOmzetGet) (total int64, err *resPkg.Status)
 }
 
+// New constructs an ITransaction implementation for specified SQL engine,
+// or returns nil if the engine is unsupported.
 func New(db *gorm.DB, engine drivers.SQLEngine) ITransaction {
 	switch engine {
 	case drivers.MySQL:

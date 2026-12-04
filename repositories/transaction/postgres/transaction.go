@@ -21,6 +21,7 @@ const (
 	orderOmzetKey  = "omzet"
 )
 
+// TransactionInsert inserts a new transaction record into PostgreSQL.
 func (r *TransactionRepo) TransactionInsert(ctx *ctx.Ctx, transaction *trxEntity.Transaction) (ok bool, err *resPkg.Status) {
 	result := r.DB.WithContext(ctx.Context).Create(transaction)
 	if result.Error != nil {
@@ -29,6 +30,7 @@ func (r *TransactionRepo) TransactionInsert(ctx *ctx.Ctx, transaction *trxEntity
 	return true, nil
 }
 
+// TransactionUpdate updates an existing transaction record matched by public ID.
 func (r *TransactionRepo) TransactionUpdate(ctx *ctx.Ctx, trx *trxEntity.Transaction) (ok bool, err *resPkg.Status) {
 	sql := "UPDATE " + trxEntity.TABLE_NAME + `
 		SET 
@@ -50,6 +52,9 @@ func (r *TransactionRepo) TransactionUpdate(ctx *ctx.Ctx, trx *trxEntity.Transac
 	return true, nil
 }
 
+// TransactionGetByPublicID retrieves a transaction by its public ID scoped to
+// the allowed branch public IDs. Its returns nil without an error status when
+// no matching record is found.
 func (r *TransactionRepo) TransactionGetByPublicID(param *paramTrx.TransactionPublicID) (transaction *trxEntity.Transaction, err *resPkg.Status) {
 	query := r.DB.WithContext(param.Ctx.Context).Table(trxEntity.TABLE_NAME).
 		Where("public_id = ?", param.PublicID).
@@ -64,6 +69,8 @@ func (r *TransactionRepo) TransactionGetByPublicID(param *paramTrx.TransactionPu
 	return
 }
 
+// TransactionsGetData retrieves a paginated and optionally ordered list of
+// transactions matching the given query parameters.
 func (r *TransactionRepo) TransactionsGetData(param *paramTrx.TransactionsGet) (transactions trxEntity.Transactions, err *resPkg.Status) {
 	query := r.TransactionsBaseQuery(param)
 
@@ -91,6 +98,8 @@ func (r *TransactionRepo) TransactionsGetData(param *paramTrx.TransactionsGet) (
 	return
 }
 
+// TransactionsGetTotal returns the total count of transactions matching the given
+// query parameters.
 func (r *TransactionRepo) TransactionsGetTotal(param *paramTrx.TransactionsGet) (total int64, err *resPkg.Status) {
 	query := r.TransactionsBaseQuery(param).Select("COUNT(id) AS total")
 	errQuery := query.Take(&total).Error
@@ -100,6 +109,8 @@ func (r *TransactionRepo) TransactionsGetTotal(param *paramTrx.TransactionsGet) 
 	return
 }
 
+// TransactionsBaseQuery constructs the base GORM query for filtering
+// transactions by branch public IDs, transaction time range, and search keyword.
 func (r *TransactionRepo) TransactionsBaseQuery(param *paramTrx.TransactionsGet) (query *gorm.DB) {
 	query = r.DB.WithContext(param.Ctx.Context).Table(trxEntity.TABLE_NAME)
 
@@ -124,6 +135,8 @@ func (r *TransactionRepo) TransactionsBaseQuery(param *paramTrx.TransactionsGet)
 	return
 }
 
+// TransactionDelete deletes a transaction by its public ID scoped to the allowed
+// branch public IDs.
 func (r *TransactionRepo) TransactionDelete(param *paramTrx.TransactionPublicID) (ok bool, err *resPkg.Status) {
 	sql := "DELETE FROM " + trxEntity.TABLE_NAME + " WHERE public_id = ? AND branch_public_id IN ?"
 	result := r.DB.WithContext(param.Ctx.Context).Exec(sql, param.PublicID, param.BranchPublicIDs)
@@ -133,6 +146,8 @@ func (r *TransactionRepo) TransactionDelete(param *paramTrx.TransactionPublicID)
 	return true, nil
 }
 
+// OrganizationOmzetGetData retrieves a paginated and optionally ordered list of
+// grouped organization omzet records matching the query parameters.
 func (r *TransactionRepo) OrganizationOmzetGetData(param *paramTrx.OrganizationOmzetGet) (res []trxEntity.OrganizationOmzet, err *resPkg.Status) {
 	query, err := r.OrganizationOmzetGetQuery(param)
 	if err != nil {
@@ -162,6 +177,8 @@ func (r *TransactionRepo) OrganizationOmzetGetData(param *paramTrx.OrganizationO
 	return
 }
 
+// OrganizationOmzetGetTotal returns the total count of grouped organization
+// omzet rows matching the query parameters.
 func (r *TransactionRepo) OrganizationOmzetGetTotal(param *paramTrx.OrganizationOmzetGet) (total int64, err *resPkg.Status) {
 	query, err := r.OrganizationOmzetGetQuery(param)
 	if err != nil {
@@ -178,6 +195,8 @@ func (r *TransactionRepo) OrganizationOmzetGetTotal(param *paramTrx.Organization
 	return
 }
 
+// OrganizationOmzetGetQuery builds the grouped GORM query calculating omzet per period
+// in the requested timezone for an organization.
 func (r *TransactionRepo) OrganizationOmzetGetQuery(param *paramTrx.OrganizationOmzetGet) (query *gorm.DB, err *resPkg.Status) {
 	query = r.DB.
 		WithContext(param.Ctx.Context).
@@ -197,6 +216,8 @@ func (r *TransactionRepo) OrganizationOmzetGetQuery(param *paramTrx.Organization
 	return
 }
 
+// BranchOmzetGetData retrieves a paginated and optionally ordered list of
+// grouped branch omzet records matching the query parameters.
 func (r *TransactionRepo) BranchOmzetGetData(param *paramTrx.BranchOmzetGet) (res []trxEntity.BranchOmzet, err *resPkg.Status) {
 	query, err := r.BranchOmzetGetQuery(param)
 	if err != nil {
@@ -226,6 +247,8 @@ func (r *TransactionRepo) BranchOmzetGetData(param *paramTrx.BranchOmzetGet) (re
 	return
 }
 
+// BranchOmzetGetTotal returns the total count of grouped branch omzet rows
+// matching the query parameters.
 func (r *TransactionRepo) BranchOmzetGetTotal(param *paramTrx.BranchOmzetGet) (total int64, err *resPkg.Status) {
 	query, status := r.BranchOmzetGetQuery(param)
 	if status != nil {
@@ -242,6 +265,8 @@ func (r *TransactionRepo) BranchOmzetGetTotal(param *paramTrx.BranchOmzetGet) (t
 	return
 }
 
+// BranchOmzetGetQuery builds the grouped GORM query calculating omzet per period
+// in the requested timezone for a branch.
 func (r *TransactionRepo) BranchOmzetGetQuery(param *paramTrx.BranchOmzetGet) (query *gorm.DB, err *resPkg.Status) {
 	query = r.DB.
 		WithContext(param.Ctx.Context).
