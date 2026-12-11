@@ -14,9 +14,8 @@ type statusGetter interface {
 	GetStatus() *Status
 }
 
-// Extract pulls the Status message from an arbitrary object, typically a gRPC response.
-//
-// Returns nil if the object is nil, or if it does not satisfy the status getter interface.
+// StatusExtract pulls the Status message from en arbitrary object, typically a gRPC response.
+// It returns nil if the object is nil or it does not implement GetStatus.
 func StatusExtract(param any) *Status {
 	if param == nil {
 		return nil
@@ -29,6 +28,7 @@ func StatusExtract(param any) *Status {
 	return nil
 }
 
+// StatusCodePlus formats a gRPC status code with a ".1" subcode suffix.
 func StatusCodePlus(code codes.Code) string {
 	return fmt.Sprintf("%d.1", code)
 }
