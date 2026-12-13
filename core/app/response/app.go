@@ -10,6 +10,9 @@ import (
 	"github.com/dedyf5/resik/entities/common"
 )
 
+// AppMap builds an App protobuf response containing application metadata,
+// module details, and resolved language settings from the request context
+// and configuration.
 func AppMap(ctx *ctx.Ctx, config config.Config, req *common.Request) *App {
 	lang := ctx.Lang()
 	langReqCode := ""
