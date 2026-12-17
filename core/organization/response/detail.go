@@ -11,6 +11,8 @@ import (
 	dtoOrganization "github.com/dedyf5/resik/core/organization/dto"
 )
 
+// OrganizationDetailFromDTO maps an organization DTO into an OrganizationDetail protobuf message,
+// formatting timestamps in RFC3339 and returning nil when src is nil.
 func OrganizationDetailFromDTO(src *dtoOrganization.Organization) *OrganizationDetail {
 	if src == nil {
 		return nil

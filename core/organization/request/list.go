@@ -13,6 +13,9 @@ import (
 	resPkg "github.com/dedyf5/resik/pkg/response"
 )
 
+// ToParam converts an OrganizationListGet protobuf request into an OrganizationsGet
+// query parameter, resolving permitted organization IDs for the caller and
+// defaulting sort order to "name" when unspecified.
 func (m *OrganizationListGet) ToParam(c *ctx.Ctx, resolver identity.IdentityResolver) (result *paramOrganization.OrganizationsGet, err *resPkg.Status) {
 	orderStr := "name"
 	if m.Order != nil {

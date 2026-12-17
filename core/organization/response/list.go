@@ -10,6 +10,8 @@ import (
 	dtoOrganization "github.com/dedyf5/resik/core/organization/dto"
 )
 
+// OrganizationListFromDTO converts a slice of organization DTOs into OrganizationList
+// protobuf messages with RFC3339-formatted timestamps.
 func OrganizationListFromDTO(src *dtoOrganization.Organizations) (res []*OrganizationList) {
 	for _, v := range *src {
 		res = append(res, &OrganizationList{
