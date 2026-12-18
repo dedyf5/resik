@@ -13,10 +13,13 @@ import (
 	repo "github.com/dedyf5/resik/repositories/check"
 )
 
+// LivenessCheck reports that the service process is alive and serving requests.
 func (s *Service) LivenessCheck(c context.Context) (isLive bool, statusMessage string) {
 	return true, "SERVING"
 }
 
+// ReadinessCheck concurrently executes all configured dependency checkers and aggregates
+// their results into an OverallHealthStatus.
 func (s *Service) ReadinessCheck(c context.Context) *checkEntity.OverallHealthStatus {
 	var wg sync.WaitGroup
 	resultsChan := make(chan checkEntity.CheckDetail, len(s.checkers))
