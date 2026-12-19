@@ -17,12 +17,16 @@ import (
 	"github.com/dedyf5/resik/utils/datetime"
 )
 
+// transactionUpsert defines the common getters required by create and update transaction
+// request payloads.
 type transactionUpsert interface {
 	GetBranch() *commonCore.Branch
 	GetBillTotal() float64
 	GetTransactedAt() string
 }
 
+// toEntity parses the shared transaction payload fields RFC3339 transaction timestamp,
+// organization ID/name, branch ID/name, and bill total into a base transaction entity.
 func toEntity[T transactionUpsert](p T, ctx *ctx.Ctx) (res *trxEntity.Transaction, err *resPkg.Status) {
 	transactionAt, err := datetime.FromString(p.GetTransactedAt(), time.RFC3339, ctx)
 	if err != nil {
@@ -52,6 +56,8 @@ func toEntity[T transactionUpsert](p T, ctx *ctx.Ctx) (res *trxEntity.Transactio
 	}, nil
 }
 
+// ToEntity converts a TransactionPost protobuf request into a new transaction entity, populating
+// creation and update audit metadata from the current user.
 func (p *TransactionPost) ToEntity(ctx *ctx.Ctx) (res *trxEntity.Transaction, err *resPkg.Status) {
 	res, err = toEntity(p, ctx)
 	if err != nil {
@@ -69,6 +75,8 @@ func (p *TransactionPost) ToEntity(ctx *ctx.Ctx) (res *trxEntity.Transaction, er
 	return
 }
 
+// ToEntity converts a TransactionPut protobuf request into a transaction entity with
+// a validated PublicID and updated audit metadata from the current user.
 func (p *TransactionPut) ToEntity(ctx *ctx.Ctx) (res *trxEntity.Transaction, err *resPkg.Status) {
 	res, err = toEntity(p, ctx)
 	if err != nil {
@@ -90,6 +98,8 @@ func (p *TransactionPut) ToEntity(ctx *ctx.Ctx) (res *trxEntity.Transaction, err
 	return
 }
 
+// invalidID builds a localized HTTP 400 Bad Request status response for an invalid
+// identifier error.
 func invalidID(ctx *ctx.Ctx, err error) *resPkg.Status {
 	return resPkg.NewStatusMessage(
 		http.StatusBadRequest,

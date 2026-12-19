@@ -16,6 +16,8 @@ import (
 	uuidPkg "github.com/dedyf5/resik/pkg/uuid"
 )
 
+// ToParam validates the UUIDv7 transaction identifier, resolves permitted branch public IDs for
+// the caller, and builds a TransactionPublicID parameter.
 func (t *Id) ToParam(ctx *ctx.Ctx, resolver identity.IdentityResolver, permissionCode permisEntity.PERMISSION_CODE) (param *paramTrx.TransactionPublicID, err *resPkg.Status) {
 	publicID, uuidErr := uuidPkg.ParseUUIDV7(t.GetId())
 	if uuidErr != nil {
