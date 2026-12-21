@@ -16,6 +16,9 @@ import (
 	"github.com/dedyf5/resik/utils/datetime"
 )
 
+// ToParam converts an OrganizationOmzetGet protobuf request into a param.OrganizationOmzetGet
+// query parameter, parsing RFC3339 timestamps and defaulting sort order to "period"
+// when unspecified.
 func (m *OrganizationOmzetGet) ToParam(c *ctx.Ctx, organizationPublicID uuidPkg.UUIDV7) (result *trxParam.OrganizationOmzetGet, err *resPkg.Status) {
 	orderStr := "period"
 	if m.Order != nil {

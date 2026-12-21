@@ -9,6 +9,8 @@ import (
 	trxEntity "github.com/dedyf5/resik/entities/transaction"
 )
 
+// OrganizationOmzetFromEntity converts a slice of organization revenue (omzet) entities
+// into a slice of OrganizationOmzet response items with nested organization metadata.
 func OrganizationOmzetFromEntity(src []trxEntity.OrganizationOmzet) []*OrganizationOmzet {
 	res := make([]*OrganizationOmzet, 0, cap(src))
 	for _, v := range src {

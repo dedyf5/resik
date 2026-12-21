@@ -16,6 +16,8 @@ import (
 	"github.com/dedyf5/resik/utils/datetime"
 )
 
+// ToParam converts a BranchOmzetGet protobuf request into a param.BranchOmzetGet query parameter,
+// parsing RFC3339 timestamps and defaulting sort order to "period" when unspecified.
 func (o *BranchOmzetGet) ToParam(c *ctx.Ctx, branchPublicID uuidPkg.UUIDV7) (result *trxParam.BranchOmzetGet, err *resPkg.Status) {
 	orderStr := "period"
 	if o.Order != nil {

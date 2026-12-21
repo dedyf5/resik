@@ -16,6 +16,9 @@ import (
 	"github.com/dedyf5/resik/utils/datetime"
 )
 
+// ToParam converts a TransactionListGet protobuf request into a TransactionsGet query parameter,
+// resolving permitted branch IDs, parsing RFC3339 date bounds, and defaulting sort order to
+// "-transacted_at".
 func (t *TransactionListGet) ToParam(c *ctx.Ctx, resolver identity.IdentityResolver) (param *paramTrx.TransactionsGet, err *resPkg.Status) {
 	branchPublicIDs, errRes := resolver.GetBranchPublicIDsByPermission(c.Context, c.UserClaims().UserID(), permisEntity.PERMISSION_CODE_TRX_READ)
 	if errRes != nil {

@@ -9,6 +9,8 @@ import (
 	trxEntity "github.com/dedyf5/resik/entities/transaction"
 )
 
+// BranchOmzetFromEntity converts a slice of branch revenue (omzet) entities into BranchOmzet
+// response items with nested branch and organization metadata.
 func BranchOmzetFromEntity(src []trxEntity.BranchOmzet) []*BranchOmzet {
 	res := make([]*BranchOmzet, 0, cap(src))
 	for _, v := range src {

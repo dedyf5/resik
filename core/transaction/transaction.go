@@ -2,6 +2,8 @@
 // Author: Dedy Fajar Setyawan
 // See: https://github.com/dedyf5/resik
 
+// Package transaction defines the service contract and mock generation directives for
+// transaction management and revenue (omzet) queries.
 package transaction
 
 import (
@@ -15,6 +17,9 @@ import (
 )
 
 //go:generate mockgen -source transaction.go -package mock -destination ./mock/transaction.go
+
+// IService defines the business operations for creating, updating, querying, and deleting
+// transactions as well as retrieving organization and branch revenue (omzet) reports.
 type IService interface {
 	TransactionInsert(ctx *ctx.Ctx, trx *trxEntity.Transaction) (ok bool, err *resPkg.Status)
 	TransactionUpdate(ctx *ctx.Ctx, trx *trxEntity.Transaction) (ok bool, err *resPkg.Status)

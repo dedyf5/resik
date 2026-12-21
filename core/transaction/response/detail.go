@@ -11,6 +11,8 @@ import (
 	dtoTrx "github.com/dedyf5/resik/core/transaction/dto"
 )
 
+// TransactionDetailFromDTO converts a transaction DTO into a TransactionDetail response,
+// returning nil when src is nil and formatting timestamps as RFC3339.
 func TransactionDetailFromDTO(src *dtoTrx.Transaction) *TransactionDetail {
 	if src == nil {
 		return nil

@@ -11,6 +11,8 @@ import (
 	dtoTrx "github.com/dedyf5/resik/core/transaction/dto"
 )
 
+// TransactionsGetFromDTO converts a slice of transaction DTOs into TransactionList response items,
+// formatting timestamps as RFC3339 and resolving creator and updater user details.
 func TransactionsGetFromDTO(src *dtoTrx.Transactions) (res []*TransactionList) {
 	for _, v := range *src {
 		res = append(res, &TransactionList{
