@@ -15,6 +15,8 @@ import (
 	uuidPkg "github.com/dedyf5/resik/pkg/uuid"
 )
 
+// Auth authenticates a user by username and password, returning a signed JWT access token
+// on success or HTTP 401 Unauthorized on when the credentials are invalid.
 func (s *Service) Auth(param paramUser.Auth) (token string, err *resPkg.Status) {
 	user, err := s.userRepo.UserByUsername(param.Ctx, param.Username)
 	if err != nil {
@@ -39,6 +41,8 @@ func (s *Service) Auth(param paramUser.Auth) (token string, err *resPkg.Status) 
 	return s.AuthTokenGenerate(param.Ctx, user.ID, user.PublicID, user.Username)
 }
 
+// AuthTokenGenerate creates a signed JWT access token for the specified user identity using
+// the configured module and authentication settings.
 func (s *Service) AuthTokenGenerate(ctx *ctx.Ctx, userID uint64, userPublicID uuidPkg.UUIDV7, username string) (token string, err *resPkg.Status) {
 	user := jwtCtx.User{
 		ID:       userID,
