@@ -9,15 +9,15 @@ import (
 
 	resAppCore "github.com/dedyf5/resik/core/app/response"
 	commonCore "github.com/dedyf5/resik/core/common"
-	"github.com/dedyf5/resik/ctx"
 	"github.com/dedyf5/resik/ctx/lang/term"
 	"github.com/dedyf5/resik/entities/common"
 	"google.golang.org/grpc/codes"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
+// Home returns a localized greeting status along with application and module metadata.
 func (h *GeneralHandler) Home(c context.Context, _ *emptypb.Empty) (*HomeRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
