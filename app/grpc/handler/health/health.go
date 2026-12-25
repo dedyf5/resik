@@ -2,6 +2,7 @@
 // Author: Dedy Fajar Setyawan
 // See: https://github.com/dedyf5/resik
 
+// Package health implements the gRPC handlers for service liveness and readiness health checks.
 package health
 
 import (
@@ -17,17 +18,23 @@ import (
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
+// HealthHandler handles incoming gRPC liveness and readiness probs requests using the configured
+// health service.
 type HealthHandler struct {
 	UnimplementedHealthServiceServer
 	healthService healthCore.IService
 }
 
+// New creates a new HealthHandler configured with the given health service.
 func New(hs healthCore.IService) *HealthHandler {
 	return &HealthHandler{
 		healthService: hs,
 	}
 }
 
+// HealthzGet reports the liveness status of the service along with the UTC timestamp when
+// the check was accessed. It returns HTTP 503 Service Unavailable with message "NOT_SERVING"
+// when the service is not live.
 func (h *HealthHandler) HealthzGet(c context.Context, _ *emptypb.Empty) (*HealthHealthzGetRes, error) {
 	isLive, statusMsg := h.healthService.LivenessCheck(c)
 	if !isLive {
@@ -45,6 +52,8 @@ func (h *HealthHandler) HealthzGet(c context.Context, _ *emptypb.Empty) (*Health
 	}, nil
 }
 
+// ReadyzGet reports the readiness status of the service and its dependency checks. It returns
+// an error status constructed from the readiness result when the service is not healthy.
 func (h *HealthHandler) ReadyzGet(c context.Context, _ *emptypb.Empty) (*HealthReadyzGetRes, error) {
 	readinessStatus := h.healthService.ReadinessCheck(c)
 
