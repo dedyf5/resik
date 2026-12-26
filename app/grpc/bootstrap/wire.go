@@ -54,6 +54,7 @@ var configGeneralSet = wire.NewSet(
 
 var utilSet = wire.NewSet(
 	validatorUtil.New,
+	wire.Bind(new(validatorUtil.IValidate), new(*validatorUtil.Validate)),
 	ratelimitUtil.NewRateLimiter,
 	logCtx.Get,
 )
