@@ -128,7 +128,7 @@ var configGeneralSet = wire.NewSet(
 	provideGRPCConfig, wire.FieldsOf(new(config.Config), "App", "Module", "HTTP", "Database", "Redis", "RateLimit", "Auth", "Log"), wire.FieldsOf(new(config2.Module), "Env", "LangDefault", "Type"), wire.FieldsOf(new(drivers.SQLConfig), "Engine"),
 )
 
-var utilSet = wire.NewSet(validator.New, ratelimit.NewRateLimiter, log.Get)
+var utilSet = wire.NewSet(validator.New, wire.Bind(new(validator.IValidate), new(*validator.Validate)), ratelimit.NewRateLimiter, log.Get)
 
 var interceptorSet = wire.NewSet(middleware.NewInterceptor)
 

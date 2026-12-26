@@ -11,15 +11,17 @@ import (
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqOrganizationCore "github.com/dedyf5/resik/core/organization/request"
 	resOrganizationCore "github.com/dedyf5/resik/core/organization/response"
-	"github.com/dedyf5/resik/ctx"
 	"github.com/dedyf5/resik/ctx/lang/term"
 	permisEntity "github.com/dedyf5/resik/entities/permission"
 	resPkg "github.com/dedyf5/resik/pkg/response"
 	"google.golang.org/grpc/codes"
 )
 
+// OrganizationDetailGet validates the request, authorizes access to the requested organization,
+// and returns its detailed information. It returns HTTP 404 Not Found when the organization
+// does not exist.
 func (h *OrganizationHandler) OrganizationDetailGet(c context.Context, req *reqOrganizationCore.OrganizationDetailGet) (*OrganizationDetailGetRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}

@@ -10,13 +10,14 @@ import (
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqOrganizationCore "github.com/dedyf5/resik/core/organization/request"
 	"github.com/dedyf5/resik/core/organization/response"
-	"github.com/dedyf5/resik/ctx"
 	resPkg "github.com/dedyf5/resik/pkg/response"
 	"google.golang.org/grpc/codes"
 )
 
+// OrganizationListGet validates the request, resolves query parameters, and returns a paginated
+// list of organizations along with response metadata.
 func (h *OrganizationHandler) OrganizationListGet(c context.Context, req *reqOrganizationCore.OrganizationListGet) (*OrganizationListGetRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
