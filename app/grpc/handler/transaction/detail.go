@@ -18,6 +18,9 @@ import (
 	"google.golang.org/grpc/codes"
 )
 
+// TransactionDetailGet validates the request, authorizes transaction read access, and returns
+// the detailed information of a transaction. It returns an error when the transaction
+// does not exist.
 func (h *TransactionHandler) TransactionDetailGet(c context.Context, req *reqTrxCore.Id) (*TransactionDetailRes, error) {
 	ctx, err := ctx.NewCtx(c, h.log)
 	if err != nil {

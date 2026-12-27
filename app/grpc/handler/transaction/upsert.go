@@ -14,6 +14,8 @@ import (
 	"google.golang.org/grpc/codes"
 )
 
+// TransactionPost validates the request, converts it into a transaction entity, inserts it into
+// the service, and returns the created transaction ID.
 func (h *TransactionHandler) TransactionPost(c context.Context, req *reqTrxCore.TransactionPost) (*commonCore.StatusAndId, error) {
 	ctx, err := ctx.NewCtx(c, h.log)
 	if err != nil {
@@ -48,6 +50,8 @@ func (h *TransactionHandler) TransactionPost(c context.Context, req *reqTrxCore.
 	}, nil
 }
 
+// TransactionPut validates the request, converts it into a transaction entity, updates
+// the transaction in the service, and returns the updated transaction ID.
 func (h *TransactionHandler) TransactionPut(c context.Context, req *reqTrxCore.TransactionPut) (*commonCore.StatusAndId, error) {
 	ctx, err := ctx.NewCtx(c, h.log)
 	if err != nil {

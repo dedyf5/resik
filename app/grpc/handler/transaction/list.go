@@ -11,13 +11,14 @@ import (
 	reqTransactionCore "github.com/dedyf5/resik/core/transaction/request"
 
 	"github.com/dedyf5/resik/core/transaction/response"
-	"github.com/dedyf5/resik/ctx"
 	resPkg "github.com/dedyf5/resik/pkg/response"
 	"google.golang.org/grpc/codes"
 )
 
+// TransactionListGet validates the request, resolves query parameters, and returns a paginated
+// list of transactions along with response metadata.
 func (h *TransactionHandler) TransactionListGet(c context.Context, req *reqTransactionCore.TransactionListGet) (*TransactionListGetRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
