@@ -11,15 +11,17 @@ import (
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqTrxCore "github.com/dedyf5/resik/core/transaction/request"
 	resTrxCore "github.com/dedyf5/resik/core/transaction/response"
-	"github.com/dedyf5/resik/ctx"
 	"github.com/dedyf5/resik/ctx/lang/term"
 	permisEntity "github.com/dedyf5/resik/entities/permission"
 	resPkg "github.com/dedyf5/resik/pkg/response"
 	"google.golang.org/grpc/codes"
 )
 
+// TransactionDetailGet validates the request, authorizes transaction read access, and returns
+// the detailed information of a transaction. It returns an error when the transaction
+// does not exist.
 func (h *TransactionHandler) TransactionDetailGet(c context.Context, req *reqTrxCore.Id) (*TransactionDetailRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}

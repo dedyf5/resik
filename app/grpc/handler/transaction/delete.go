@@ -9,13 +9,14 @@ import (
 
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqTrxCore "github.com/dedyf5/resik/core/transaction/request"
-	"github.com/dedyf5/resik/ctx"
 	permisEntity "github.com/dedyf5/resik/entities/permission"
 	"google.golang.org/grpc/codes"
 )
 
+// TransactionDelete validates request, authorizes transaction deletion, and deletes the specified
+// transaction.
 func (h *TransactionHandler) TransactionDelete(c context.Context, req *reqTrxCore.Id) (*commonCore.Empty, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}

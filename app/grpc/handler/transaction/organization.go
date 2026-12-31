@@ -10,14 +10,15 @@ import (
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqTrxCore "github.com/dedyf5/resik/core/transaction/request"
 	resTrxCore "github.com/dedyf5/resik/core/transaction/response"
-	"github.com/dedyf5/resik/ctx"
 	permisEntity "github.com/dedyf5/resik/entities/permission"
 	resPkg "github.com/dedyf5/resik/pkg/response"
 	"google.golang.org/grpc/codes"
 )
 
+// OrganizationOmzetGet validates the request, authorizes organization read access, resolves
+// query parameters, and returns paginated revenue (omzet) data for an organization.
 func (h *TransactionHandler) OrganizationOmzetGet(c context.Context, req *reqTrxCore.OrganizationOmzetGet) (*OrganizationOmzetGetRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
