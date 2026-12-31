@@ -9,7 +9,6 @@ import (
 
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqTrxCore "github.com/dedyf5/resik/core/transaction/request"
-	"github.com/dedyf5/resik/ctx"
 	"github.com/dedyf5/resik/ctx/lang/term"
 	"google.golang.org/grpc/codes"
 )
@@ -17,7 +16,7 @@ import (
 // TransactionPost validates the request, converts it into a transaction entity, inserts it into
 // the service, and returns the created transaction ID.
 func (h *TransactionHandler) TransactionPost(c context.Context, req *reqTrxCore.TransactionPost) (*commonCore.StatusAndId, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
@@ -53,7 +52,7 @@ func (h *TransactionHandler) TransactionPost(c context.Context, req *reqTrxCore.
 // TransactionPut validates the request, converts it into a transaction entity, updates
 // the transaction in the service, and returns the updated transaction ID.
 func (h *TransactionHandler) TransactionPut(c context.Context, req *reqTrxCore.TransactionPut) (*commonCore.StatusAndId, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
