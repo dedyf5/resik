@@ -10,13 +10,13 @@ import (
 	commonCore "github.com/dedyf5/resik/core/common"
 	reqUserCore "github.com/dedyf5/resik/core/user/request"
 	resUserCore "github.com/dedyf5/resik/core/user/response"
-	"github.com/dedyf5/resik/ctx"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
+// LoginPost authenticates a user with the provided credentials and returns a signed token.
 func (h *UserHandler) LoginPost(c context.Context, req *reqUserCore.LoginPost) (*UserCredentialRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
@@ -43,8 +43,9 @@ func (h *UserHandler) LoginPost(c context.Context, req *reqUserCore.LoginPost) (
 	}, nil
 }
 
+// TokenRefreshGet issues a fresh authentication token for the current user claims.
 func (h *UserHandler) TokenRefreshGet(c context.Context, _ *emptypb.Empty) (*UserCredentialRes, error) {
-	ctx, err := ctx.NewCtx(c, h.log)
+	ctx, err := h.newCtx(c, h.log)
 	if err != nil {
 		return nil, err
 	}
