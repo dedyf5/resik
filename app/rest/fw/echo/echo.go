@@ -21,6 +21,8 @@ import (
 // DocPrefix defines the URL path prefix used to identify Swagger documentation routes.
 const DocPrefix string = "/docs/swagger"
 
+//go:generate mockgen -source echo.go -package mock -destination ./mock/echo.go
+
 // IEcho defines the contract for Echo-specific request payload validation.
 type IEcho interface {
 	StructValidator(ctx *echo.Context, payload any) error
