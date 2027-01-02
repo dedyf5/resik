@@ -2,6 +2,7 @@
 // Author: Dedy Fajar Setyawan
 // See: https://github.com/dedyf5/resik
 
+// Package health provides REST handlers for application liveness and readiness endpoints.
 package health
 
 import (
@@ -17,12 +18,14 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
+// HealthHandler handles REST endpoints for checking application health status.
 type HealthHandler struct {
 	log           *logCtx.Log
 	fw            echoFW.IEcho
 	healthService healthCore.IService
 }
 
+// New creates a HealthHandler with the required logger, Echo wrapper, and health service.
 func New(log *logCtx.Log, fw echoFW.IEcho, hs healthCore.IService) *HealthHandler {
 	return &HealthHandler{
 		log:           log,
@@ -31,6 +34,8 @@ func New(log *logCtx.Log, fw echoFW.IEcho, hs healthCore.IService) *HealthHandle
 	}
 }
 
+// HealthHealthzGet checks whether the application process is alive and responding.
+//
 // @Summary Liveness check
 // @Description Checks if the application is running
 // @Tags health
@@ -65,6 +70,8 @@ func (h *HealthHandler) HealthHealthzGet(echoCtx *echo.Context) error {
 	)
 }
 
+// HealthReadyzGet checks whether the application and its dependencies are ready to serve traffic.
+//
 // @Summary Readiness check
 // @Description Checks if the application and its dependencies are ready
 // @Tags health
