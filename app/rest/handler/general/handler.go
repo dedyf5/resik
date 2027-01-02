@@ -2,9 +2,11 @@
 // Author: Dedy Fajar Setyawan
 // See: https://github.com/dedyf5/resik
 
+// Package general provides REST handlers for application endpoints.
 package general
 
 import (
+	"context"
 	"net/http"
 
 	echoFW "github.com/dedyf5/resik/app/rest/fw/echo"
@@ -18,20 +20,26 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
+// Handler handles general REST endpoints such as application metadata and home info.
 type Handler struct {
 	config config.Config
 	log    *logCtx.Log
 	fw     echoFW.IEcho
+	newCtx func(c context.Context, log *logCtx.Log) (*ctx.Ctx, *resPkg.Status)
 }
 
+// New creates a Handler with the required configuration, logger, and Echo framework wrapper.
 func New(config config.Config, log *logCtx.Log, fw echoFW.IEcho) *Handler {
 	return &Handler{
 		config: config,
 		log:    log,
 		fw:     fw,
+		newCtx: ctx.NewCtx,
 	}
 }
 
+// Home returns application metadata and a localized welcome response.
+//
 // @Summary Get Home
 // @Description App info
 // @Tags home
@@ -44,7 +52,7 @@ func New(config config.Config, log *logCtx.Log, fw echoFW.IEcho) *Handler {
 // @Failure     500 {object}	resPkg.ResponseErrorWithoutDetails
 // @Router		/ [get]
 func (h *Handler) Home(echoCtx *echo.Context) error {
-	ctx, err := ctx.NewCtx(echoCtx.Request().Context(), h.log)
+	ctx, err := h.newCtx(echoCtx.Request().Context(), h.log)
 	if err != nil {
 		return err
 	}
